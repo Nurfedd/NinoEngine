@@ -20,11 +20,12 @@ namespace rhi
 	class Shader;
 	class SetLayout;
 	class DescriptorPool;
-	class DescriptorSet;
-	class GraphicPipeline;
-	class ComputePipeline;
+	class Pipeline;
 	class CommandPool;
 	class DynamicRenderer;
+
+	enum class SamplesCount : uint8_t;
+	
 
 	class Device
 	{
@@ -40,6 +41,8 @@ namespace rhi
 		virtual void WaitForFences(Fence** inFences, uint32_t inCount, bool inWaitForAll, uint64_t inTimeout = UINT64_MAX) = 0;
 		virtual void ResetFences(Fence** inFences, uint32_t inCount) = 0;
 
+		virtual SamplesCount GetSupportSamplesCount(SamplesCount samplesCount,bool& isSupported) = 0;
+
 		virtual std::unique_ptr<Buffer> CreateBuffer(const struct BufferDesc& inDesc) = 0;
 		virtual std::unique_ptr<Texture> CreateTexture(const struct TextureDesc& inDesc) = 0;
 		virtual std::unique_ptr<Fence> CreateFence(const struct FenceDesc& inDesc) = 0;
@@ -48,9 +51,7 @@ namespace rhi
 		virtual std::unique_ptr<Shader> CreateShader(const struct ShaderDesc& inDesc) = 0;
 		virtual std::unique_ptr<SetLayout> CreateSetLayout(const struct SetLayoutDesc& inDesc) = 0;
 		virtual std::unique_ptr<DescriptorPool> CreateDescriptorPool(const struct DescriptorPoolDesc& inDesc) = 0;
-		virtual std::unique_ptr<DescriptorSet> CreateDescriptorSet() = 0;
-		virtual std::unique_ptr<GraphicPipeline> CreateGraphicPipeline() = 0;
-		virtual std::unique_ptr<ComputePipeline> CreateComputePipeline() = 0;
+		virtual std::unique_ptr<Pipeline> CreateGraphicPipeline(const struct GraphicsPipelineCreateInfo& inCreateInfo) = 0;
 		virtual std::unique_ptr<CommandPool> CreateCommandPool(const struct CommandPoolDesc& inDesc) = 0;
 		virtual std::unique_ptr<DynamicRenderer> CreateDynamicRenderer() = 0;
 

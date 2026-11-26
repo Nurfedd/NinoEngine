@@ -48,7 +48,4 @@ namespace rhi {
 		default: return Format::Undefined;
 		}
 	}
-	VkCompareOp ToVulkanCompareOp(DepthOperator depthOperator) {
-		return gDepthOperatorToVk[static_cast<uint32_t>(depthOperator)];
-	}
 }

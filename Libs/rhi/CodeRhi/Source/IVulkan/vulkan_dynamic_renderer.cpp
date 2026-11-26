@@ -7,7 +7,7 @@ namespace rhi {
 	
 	void VulkanDynamicRenderer::Begin(CommandBuffer* commandBuffer, BeginRenderingInfo beginRenderingInfo) {
 		VulkanCommandBuffer& vulkanCommandBuffer = commandBuffer->API_VULKAN();
-
+		
 		std::vector<VkRenderingAttachmentInfo> renderingColorAttachments(beginRenderingInfo.colorAttachmentCount);
 		VkRenderingAttachmentInfo renderingDepthAttachment{};
 		bool hasDepth = false;

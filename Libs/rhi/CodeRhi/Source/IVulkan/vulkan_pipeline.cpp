@@ -1,26 +1,22 @@
 #include "IVulkan/vulkan_pipeline.hpp"
 #include "Volk/volk.h"
+#include "IVulkan/vulkan_device.hpp"
+#include "volk.h"
 namespace rhi {
-
-	void VulkanPipeline::PushConstantVk(VulkanCommandBuffer commandBuffer, uint32_t offset, size_t size, void* data, VkShaderStageFlags shaderStage) {
-		vkCmdPushConstants(commandBuffer.commandBuffer, pipelineLayout, shaderStage, offset, size, data);
+	VulkanPipeline::VulkanPipeline(Device* inDevice, GraphicsPipelineCreateInfo graphicsPipelineCreateInfo, bool buildHandle) 
+		: Pipeline(inDevice,graphicsPipelineCreateInfo,buildHandle), vulkanDevice(inDevice->API_VULKAN())
+	{
+		
 	}
-	void VulkanPipeline::Bind(VulkanCommandBuffer cmd) {
-		vkCmdBindPipeline(cmd.commandBuffer, GetBindPoint(), pipeline);
-	}
-
-	void VulkanPipeline::BindDescriptorSetsVk(VulkanCommandBuffer commandBuffer, VulkanDescriptorSet* sets, uint32_t setCount, uint32_t firstSet) {
-		std::vector<VkDescriptorSet> vkSets(setCount);
-		for (uint32_t i = 0; i < setCount; i++) {
-			vkSets[i] = sets[i].GetVkSet();
+	void VulkanPipeline::DestroyGpuHandle()
+	{
+		if (pipelineHandle != VK_NULL_HANDLE)
+		{
+			vkDestroyPipeline(vulkanDevice, pipelineHandle, nullptr);
 		}
-		vkCmdBindDescriptorSets(commandBuffer.commandBuffer, GetBindPoint(), pipelineLayout, firstSet, setCount, vkSets.data(), 0, nullptr);
 	}
-	
-	void VulkanPipeline::Destroy(VkDevice device) {
-		if (pipeline)
-			vkDestroyPipeline(device, pipeline, nullptr);
-		if (pipelineLayout)
-			vkDestroyPipelineLayout(device, pipelineLayout, nullptr);
+	void VulkanPipeline::BuildGraphicsGpuHandle(const GraphicsPipelineCreateInfo& graphicsPipelineCreateInfo)
+	{
+		
 	}
 }

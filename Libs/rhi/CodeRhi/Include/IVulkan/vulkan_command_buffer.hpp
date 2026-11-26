@@ -26,8 +26,9 @@ namespace rhi {
 		void Reset() override;
 		void BeginVk(VkCommandBufferUsageFlags usage);
 		void Begin() override;
-		void SetViewport(uint32_t x, uint32_t y,uint32_t width, uint32_t height) override;
-		void SetScissor(int32_t offsetX, int32_t offsetY,uint32_t width, uint32_t height) override;
+		
+		
+
 		void Draw(uint32_t vertexCount, uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance) override;
 		void DrawIndexed(uint32_t indexCount, uint32_t instanceCount, uint32_t firstIndex, uint32_t firstInstance) override;
 		void DrawIndexedIndirect(Buffer* indirectBuffer, uint32_t drawCount, size_t offset, size_t stride) override;
@@ -40,6 +41,26 @@ namespace rhi {
 		void End() override;
 		VulkanCommandBuffer& API_VULKAN() { return *(this); }
 	private:
+		
 		bool isPrimaryAllocation;
+	protected :
+		virtual void InternalSetViewports(const std::vector<Viewport>& viewports) override;
+		virtual void InternalSetScissors(const std::vector<Scissor>& scissors) override;
+		virtual void InternalSetBlendConstant(const BlendConstant& blendConstant) override;
+		virtual void InternalSetCullMode(const CullModeFlags cullModeFlags) override;
+		virtual void InternalSetFrontFace(const FrontFace frontFace) override;
+		virtual void InternalSetPrimitiveTopology(const PrimitiveTopology primitiveTopology) override;
+		virtual void InternalSetDepthOperator(const DepthOperator depthOperator) override;
+
+		void SetStencilStateState(VkStencilFaceFlags stencilFaceFlags, const StencilFaceState& stencilFaceState);
+
+		virtual void InternalSetBackStencilFaceState(const StencilFaceState& stencilFaceState) override;
+		virtual void InternalSetFrontStencilFaceState(const StencilFaceState& stencilFaceState) override;
+
+		virtual void InternalSetDepthBias(const DepthBias& depthBias) override;
+		virtual void InternalSetDepthTestEnabled(const bool depthTestEnabled) override;
+		virtual void InternalSetDepthWriteEnabled(const bool depthWriteEnabled) override;
+		virtual void InternalSetDepthBiasEnabled(const bool depthBiasEnabled) override;
+		virtual void InternalSetStencilTestEnabled(const bool stencilTestEnabled) override;
 	};
 }

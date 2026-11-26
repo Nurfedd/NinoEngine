@@ -1,28 +1,65 @@
 #pragma once
 
 #include "Interface/rhi_resource.hpp"
-#include "enums/input_fomat.hpp"
+#include "Interface/pipeline_state.hpp"
+#include "Interface/vertex_layout.hpp"
+#include "enums/format.hpp"
 #include <cstddef>
 #include <cstdint>
-
+#include <variant>
 namespace rhi
 {
 	class CommandBuffer;
-	class DescriptorSet;
+	class Shader;
+
+
+	class VulkanPipeline;
+	
+
+	enum class PipelineType
+	{
+		PT_Graphics,
+		//PT_Compute
+	};
+
+	struct ColorAttachment
+	{
+		ColorBlendAttachment BlendAttachment;
+		Format AttachmentFormat;
+	};
+	struct GraphicsPipelineCreateInfo
+	{
+
+		std::vector<VertexLayout> VertexLayouts;
+		std::vector<ColorAttachment> ColorAttachment;
+		
+		Shader* VertexShader = nullptr;
+		Shader* FragmentShader = nullptr;
+		Shader* GeometryShader = nullptr;
+	
+		PolygonMode Polygon = PolygonMode::Fill;
+		SamplesCount Samples = SamplesCount::X1;
+		Format DepthFormat = Format::Undefined;
+		Format StencilFormat = Format::Undefined;
+	};
+
+	
 
 	class Pipeline : public RHIResource
 	{
 	public :
-		Pipeline(Device* inDevice);
+		Pipeline(Device* inDevice,GraphicsPipelineCreateInfo graphicsPipelineCreateInfo,bool buildHandle = true);
 		~Pipeline() override = default;
 
-		virtual void PushConstant(CommandBuffer* inCommandBuffer, uint32_t inOffset, size_t inSize, const void* inData, ShaderStagesFlags inShaderStages) = 0;
-		virtual void Bind(CommandBuffer* inCommandBuffer) = 0;
-		virtual void BindDescriptorSet(CommandBuffer* inCommandBuffer, DescriptorSet** inSets, uint32_t inSetCount, uint32_t inFirstSet = 0) = 0;
+		void BuildGpuHandle();
+		virtual void DestroyGpuHandle() = 0;
 
-		void PushConstant(CommandBuffer* inCommandBuffer, uint32_t inOffset, size_t inSize, void* inData, ShaderStagesFlags inShaderStages)
-		{
-			PushConstant(inCommandBuffer, inOffset, inSize, const_cast<const void*>(inData), inShaderStages);
-		}
+		virtual VulkanPipeline& API_VULKAN();
+	protected :
+		virtual void BuildGraphicsGpuHandle(const GraphicsPipelineCreateInfo& graphicsPipelineCreateInfo) = 0;
+	protected :
+		std::variant<GraphicsPipelineCreateInfo> createInfo;
+		const PipelineType pipelineType;
+	
 	};
 }

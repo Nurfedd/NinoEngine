@@ -19,6 +19,8 @@ namespace rhi
 		void WaitForFences(Fence** fences, uint32_t count, bool waitForAll, uint64_t timeout = UINT64_MAX) override;
 		void ResetFences(Fence** fences, uint32_t count) override;
 
+		SamplesCount GetSupportSamplesCount(SamplesCount samplesCount, bool& isSupported) override;
+
 		std::unique_ptr<Buffer> CreateBuffer(const BufferDesc& inDesc) override;
 		std::unique_ptr<Texture> CreateTexture(const TextureDesc& inDesc) override;
 		std::unique_ptr<Fence> CreateFence(const FenceDesc& inDesc) override;
@@ -27,9 +29,7 @@ namespace rhi
 		std::unique_ptr<Shader> CreateShader(const ShaderDesc& inDesc) override;
 		std::unique_ptr<SetLayout> CreateSetLayout(const SetLayoutDesc& inDesc) override;
 		std::unique_ptr<DescriptorPool> CreateDescriptorPool(const DescriptorPoolDesc& inDesc) override;
-		std::unique_ptr<DescriptorSet> CreateDescriptorSet() override;
-		std::unique_ptr<GraphicPipeline> CreateGraphicPipeline() override;
-		std::unique_ptr<ComputePipeline> CreateComputePipeline() override;
+		std::unique_ptr<Pipeline> CreateGraphicPipeline(const GraphicsPipelineCreateInfo& inCreateInfo) override;
 		std::unique_ptr<CommandPool> CreateCommandPool(const struct CommandPoolDesc& inDesc) override;
 		std::unique_ptr<DynamicRenderer> CreateDynamicRenderer() override;
 
