@@ -1,18 +1,20 @@
 #pragma once
 #include "vulkan/vulkan.h"
-#include "IVulkan/vulkan_command_buffer.hpp"
-#include "IVulkan/vulkan_descriptor_set.hpp"
+#include "Interface/pipeline.hpp"
+#include <variant>
 namespace rhi {
-	class VulkanPipeline {
+	class VulkanDevice;
+
+	class VulkanPipeline : public Pipeline 
+	{
 	public :
-		virtual VkPipelineBindPoint GetBindPoint() const = 0;
-		//VkPipelineLayout GetPipelineLayout() const { return pipelineLayout; }
-		void PushConstantVk(VulkanCommandBuffer commandBuffer,uint32_t offset,size_t size,void* data,VkShaderStageFlags shaderStage);
-		void BindDescriptorSetsVk(VulkanCommandBuffer commandBuffer, VulkanDescriptorSet* sets, uint32_t setCount, uint32_t firstSet);
-		virtual void Bind(VulkanCommandBuffer commandBuffer);
-		virtual void Destroy(VkDevice device);
+		VulkanPipeline(Device* inDevice, GraphicsPipelineCreateInfo graphicsPipelineCreateInfo, bool buildHandle = true);
+		VulkanPipeline& API_VULKAN()  override { return *(this); };
 	protected :
-		VkPipelineLayout pipelineLayout = VK_NULL_HANDLE;
-		VkPipeline pipeline = VK_NULL_HANDLE;
+		void DestroyGpuHandle() override;
+		void BuildGraphicsGpuHandle(const GraphicsPipelineCreateInfo& graphicsPipelineCreateInfo) override;
+	private :
+		VulkanDevice& vulkanDevice;
+		VkPipeline pipelineHandle = VK_NULL_HANDLE;
 	};
 }

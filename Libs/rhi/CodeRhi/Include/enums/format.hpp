@@ -29,18 +29,6 @@ namespace rhi
 		D24_UNORM_S8_UINT
 	};
 
-	enum class DepthOperator
-	{
-		Never = 0,
-		Less = 1,
-		Equal = 2,
-		LessOrEqual = 3,
-		Greater = 4,
-		NotEqual = 5,
-		GreaterOrEqual = 6,
-		Always = 7
-	};
-
 	enum class ColorSpace
 	{
 		SrgbNonLinear

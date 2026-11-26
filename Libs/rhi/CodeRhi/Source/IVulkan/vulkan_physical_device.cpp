@@ -24,6 +24,7 @@ namespace rhi {
     }
 	void VulkanPhysicalDevice::Load(VkPhysicalDevice physicalDevice) {
 		device = physicalDevice;
+        vkGetPhysicalDeviceProperties(device, &cachedLimits);
 		LoadInfo();
 	}
 	void VulkanPhysicalDevice::LoadInfo() {
@@ -165,9 +166,5 @@ namespace rhi {
             return VkQueueFlagBits::VK_QUEUE_FLAG_BITS_MAX_ENUM;
         }
     }
-    VkPhysicalDeviceProperties VulkanPhysicalDevice::GetLimits() {
-        VkPhysicalDeviceProperties properties;
-        vkGetPhysicalDeviceProperties(device, &properties);
-        return properties;
-    }
+    
 }

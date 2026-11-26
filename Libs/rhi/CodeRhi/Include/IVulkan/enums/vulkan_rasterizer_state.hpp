@@ -17,9 +17,18 @@ namespace rhi {
 	VkPolygonMode ToVulkanPolygonMode(PolygonMode polygonMode);
 	PolygonMode FromVulkanPolygonMode(VkPolygonMode vkPolygonMode);
 
+	VkPrimitiveTopology ToVulkanPrimitiveTopology(PrimitiveTopology primitiveTopology);
+	VkCompareOp ToVulkanCompareOp(DepthOperator depthOperator);
+	VkStencilOp ToVulkanStencilOp(StencilOperator stencilOperator);
+	
+
 	VkFrontFace ToVulkanFrontFace(FrontFace frontFace);
 	FrontFace FromVulkanFrontFace(VkFrontFace vkFrontFace);
 
 	VkCullModeFlags ToVulkanCullModeFlags(CullModeFlags cullModeFlags);
 	CullModeFlags FromVulkanCullModeFlags(VkCullModeFlags vkCullModeFlags);
+
+	VkBlendFactor ToVulkanBlendFactor(BlendFactor blendFactor);
+	VkBlendOp ToVulkanBlendOp(BlendOp blendOp);
+	VkSampleCountFlags ToVulkanSamplesCountFlags(SamplesCount sampleCount);
 }

@@ -25,16 +25,6 @@ static const VkFormat gFormatToVk[] = {
 	VK_FORMAT_D24_UNORM_S8_UINT,     // D24_UNORM_S8_UINT
 };
 
-static const VkCompareOp gDepthOperatorToVk[] = {
-	VK_COMPARE_OP_NEVER,
-	VK_COMPARE_OP_LESS,
-	VK_COMPARE_OP_EQUAL,
-	VK_COMPARE_OP_LESS_OR_EQUAL,
-	VK_COMPARE_OP_GREATER,
-	VK_COMPARE_OP_NOT_EQUAL,
-	VK_COMPARE_OP_GREATER_OR_EQUAL,
-	VK_COMPARE_OP_ALWAYS,
-};
 static const VkColorSpaceKHR gColorSpaceToVk[] = {
 	VK_COLORSPACE_SRGB_NONLINEAR_KHR,
 };
@@ -45,5 +35,4 @@ namespace rhi {
 	ColorSpace FromVulkanColorSpace(VkColorSpaceKHR colorSpace);
 	VkFormat ToVulkanFormat(Format format);
 	Format FromVulkanFormat(VkFormat format);
-	VkCompareOp ToVulkanCompareOp(DepthOperator depthOperator);
 }

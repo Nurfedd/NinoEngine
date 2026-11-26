@@ -8,9 +8,7 @@
 #include "IVulkan/vulkan_shader.hpp"
 #include "IVulkan/vulkan_set_layout.hpp"
 #include "IVulkan/vulkan_descriptor_pool.hpp"
-#include "IVulkan/vulkan_descriptor_set.hpp"
-#include "IVulkan/vulkan_graphic_pipeline.hpp"
-#include "IVulkan/vulkan_compute_pipeline.hpp"
+#include "IVulkan/vulkan_pipeline.hpp"
 #include "IVulkan/vulkan_command_pool.hpp"
 #include "IVulkan/vulkan_dynamic_renderer.hpp"
 #include "IVulkan/vulkan_buffer.hpp"
@@ -160,6 +158,58 @@ namespace rhi
 		vkResetFences(logicalDevice, count, vkFences.data());
 	}
 
+	SamplesCount VulkanDevice::GetSupportSamplesCount(SamplesCount samplesCount, bool& isSupported)
+	{
+		const VkPhysicalDeviceLimits& limits = physicalDevice->API_VULKAN().GetLimits().limits;
+
+		
+		const VkSampleCountFlags supportedMask = limits.framebufferColorSampleCounts;
+
+		
+		static constexpr SamplesCount kOrdered[] = {
+			SamplesCount::X1,  SamplesCount::X2,  SamplesCount::X4, SamplesCount::X8,
+			SamplesCount::X16, SamplesCount::X32, SamplesCount::X64
+		};
+		constexpr int kCount = static_cast<int>(std::size(kOrdered));
+
+		auto isBitSupported = [&](int i) { return (supportedMask & (1u << i)) != 0; };
+
+		
+		int start = -1;
+		for (int i = 0; i < kCount; ++i)
+		{
+			if (kOrdered[i] == samplesCount)
+			{
+				start = i;
+				break;
+			}
+		}
+		if (start < 0)
+		{
+			isSupported = false;
+			return SamplesCount::X1;
+		}
+
+		
+		if (isBitSupported(start))
+		{
+			isSupported = true;
+			return samplesCount;
+		}
+
+		isSupported = false;
+
+		
+		for (int i = start - 1; i >= 0; --i)
+			if (isBitSupported(i)) return kOrdered[i];
+
+		
+		for (int i = start + 1; i < kCount; ++i)
+			if (isBitSupported(i)) return kOrdered[i];
+
+		return SamplesCount::X1;
+	}
+
 	std::unique_ptr<Buffer> VulkanDevice::CreateBuffer(const BufferDesc& inDesc)
 	{
 		return std::make_unique<VulkanBuffer>(this, inDesc);
@@ -200,19 +250,11 @@ namespace rhi
 		return std::make_unique<VulkanDescriptorPool>(this, inDesc);
 	}
 
-	std::unique_ptr<DescriptorSet> VulkanDevice::CreateDescriptorSet()
-	{
-		return std::make_unique<VulkanDescriptorSet>(this);
-	}
+	
 
-	std::unique_ptr<GraphicPipeline> VulkanDevice::CreateGraphicPipeline()
+	std::unique_ptr<Pipeline> VulkanDevice::CreateGraphicPipeline(const GraphicsPipelineCreateInfo& inCreateInfo)
 	{
-		return std::make_unique<VulkanGraphicPipeline>(this);
-	}
-
-	std::unique_ptr<ComputePipeline> VulkanDevice::CreateComputePipeline()
-	{
-		return std::make_unique<VulkanComputePipeline>(this);
+		return std::make_unique<VulkanPipeline>(this, inCreateInfo,true);
 	}
 
 	std::unique_ptr<CommandPool> VulkanDevice::CreateCommandPool(const CommandPoolDesc& inDesc)

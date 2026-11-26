@@ -35,13 +35,14 @@ namespace rhi {
 		bool SupportSurface(Surface* surface) override;
 		bool FamilySupportPresent(uint32_t familyIndex,const VulkanSurface& surface);
 		bool SupportExtensions();
-		VkPhysicalDeviceProperties GetLimits();
+		const VkPhysicalDeviceProperties& GetLimits() {return cachedLimits;};
 		PhysicalDeviceQueueInfos GetFamilyQueueIndices(Surface* surface);
 		VkPhysicalDevice GetVulkanPhysicalDevice() { return device; }
 		VulkanPhysicalDevice& API_VULKAN() override { return *(this); }
 
 		
 	private :
+		VkPhysicalDeviceProperties cachedLimits;
 		VkQueueFlags RhiQueueTypeToVulkanQueueFlags(QueueType queueType);
 		std::vector<VkQueueFamilyProperties> queueFamilies;
 		void LoadInfo() override;

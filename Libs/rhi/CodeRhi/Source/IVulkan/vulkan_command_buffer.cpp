@@ -1,6 +1,8 @@
 #include "IVulkan/vulkan_command_buffer.hpp"
 #include "IVulkan/vulkan_buffer.hpp"
 #include "IVulkan/enums/vulkan_input_format.hpp"
+#include "IVulkan/enums/vulkan_rasterizer_state.hpp"
+#include "IVulkan/vulkan_viewport.hpp"
 #include "Volk/volk.h"
 #include "IVulkan/vulkan_pipeline.hpp"
 namespace rhi {
@@ -35,6 +37,7 @@ namespace rhi {
 		}
 	}
 	void VulkanCommandBuffer::ExecuteCommandsBuffers(CommandBuffer** commandsBuffers, uint32_t commandBuffersCount) {
+		CommandBuffer::ExecuteCommandsBuffers(commandsBuffers, commandBuffersCount);
 		if (IsPrimary()) {
 			std::vector<VulkanCommandBuffer> vulkanCommandsBuffers;
 			vulkanCommandsBuffers.reserve(commandBuffersCount);
@@ -81,24 +84,107 @@ namespace rhi {
 	}
 
 	void VulkanCommandBuffer::Begin() {
+		CommandBuffer::Begin();
 		BeginVk(0);
 	}
-	void VulkanCommandBuffer::SetViewport(uint32_t x, uint32_t y,uint32_t width, uint32_t height) {
-		VkViewport viewport{};
-		viewport.x = x;
-		viewport.y = y;
-		viewport.width = static_cast<float>(width);
-		viewport.height = static_cast<float>(height);
-		viewport.minDepth = 0.0f;
-		viewport.maxDepth = 1.0f;
-		vkCmdSetViewport(commandBuffer, 0, 1, &viewport);
+	void VulkanCommandBuffer::InternalSetViewports(const std::vector<Viewport>& viewports)
+	{
+		std::vector<VkViewport> vulkanViewports;
+		for (const Viewport& viewport : viewports)
+		{
+			vulkanViewports.push_back(ToVulkanViewPort(viewport));
+		}
+		vkCmdSetViewportWithCount(commandBuffer, vulkanViewports.size(), vulkanViewports.data());
 	}
-	void VulkanCommandBuffer::SetScissor(int32_t offsetX, int32_t offsetY,uint32_t width, uint32_t height) {
-		VkRect2D scissor{};
-		scissor.offset = { offsetX,offsetY };
-		scissor.extent = { width,height };
-		vkCmdSetScissor(commandBuffer, 0, 1, &scissor);
+
+	void VulkanCommandBuffer::InternalSetScissors(const std::vector<Scissor>& scissors)
+	{
+		std::vector<VkRect2D> vulkanScissors;
+		for (const Scissor& scissor : scissors)
+		{
+			vulkanScissors.push_back(ToVulkanScissor(scissor));
+		}
+		vkCmdSetScissorWithCount(commandBuffer, vulkanScissors.size(), vulkanScissors.data());
 	}
+
+	void VulkanCommandBuffer::InternalSetBlendConstant(const BlendConstant& blendConstant)
+	{
+		float blendingConstant[4] = { blendConstant.R,blendConstant.G,blendConstant.B,blendConstant.A };
+		vkCmdSetBlendConstants(commandBuffer, blendingConstant);
+	}
+
+	void VulkanCommandBuffer::InternalSetCullMode(const CullModeFlags cullModeFlags)
+	{
+		vkCmdSetCullMode(commandBuffer, ToVulkanCullModeFlags(cullModeFlags));
+	}
+
+	void VulkanCommandBuffer::InternalSetFrontFace(const FrontFace frontFace)
+	{
+		vkCmdSetFrontFace(commandBuffer, ToVulkanFrontFace(frontFace));
+	}
+
+	void VulkanCommandBuffer::InternalSetPrimitiveTopology(const PrimitiveTopology primitiveTopology)
+	{
+		vkCmdSetPrimitiveTopology(commandBuffer, ToVulkanPrimitiveTopology(primitiveTopology));
+	}
+
+	void VulkanCommandBuffer::InternalSetDepthOperator(const DepthOperator depthOperator)
+	{
+		vkCmdSetDepthCompareOp(commandBuffer, ToVulkanCompareOp(depthOperator));
+	}
+
+	void VulkanCommandBuffer::SetStencilStateState(VkStencilFaceFlags stencilFaceFlags, const StencilFaceState& stencilFaceState)
+	{
+		VkStencilFaceFlags faceMask = VkStencilFaceFlagBits::VK_STENCIL_FACE_BACK_BIT;
+		vkCmdSetStencilCompareMask(commandBuffer, faceMask, stencilFaceState.CompareMask);
+		vkCmdSetStencilWriteMask(commandBuffer, faceMask, stencilFaceState.WriteMask);
+		vkCmdSetStencilReference(commandBuffer, faceMask, stencilFaceState.Reference);
+		vkCmdSetStencilOp(commandBuffer,
+			stencilFaceFlags,
+			ToVulkanStencilOp(stencilFaceState.Op.FailOp),
+			ToVulkanStencilOp(stencilFaceState.Op.PassOp),
+			ToVulkanStencilOp(stencilFaceState.Op.DepthFailOp),
+			ToVulkanCompareOp(stencilFaceState.Op.CompareOp));
+	}
+
+	void VulkanCommandBuffer::InternalSetBackStencilFaceState(const StencilFaceState& stencilFaceState)
+	{
+		SetStencilStateState(VkStencilFaceFlagBits::VK_STENCIL_FACE_BACK_BIT, stencilFaceState);
+	}
+
+	void VulkanCommandBuffer::InternalSetFrontStencilFaceState(const StencilFaceState& stencilFaceState)
+	{
+		SetStencilStateState(VkStencilFaceFlagBits::VK_STENCIL_FACE_FRONT_BIT, stencilFaceState);
+	}
+
+	
+	
+
+	void VulkanCommandBuffer::InternalSetDepthBias(const DepthBias& depthBias)
+	{
+		vkCmdSetDepthBias(commandBuffer, depthBias.ConstantFactor, depthBias.ClampFactor, depthBias.SlopeFactor);
+	}
+
+	void VulkanCommandBuffer::InternalSetDepthTestEnabled(const bool depthTestEnabled)
+	{
+		vkCmdSetDepthTestEnable(commandBuffer, depthTestEnabled);
+	}
+
+	void VulkanCommandBuffer::InternalSetDepthWriteEnabled(const bool depthWriteEnabled)
+	{
+		vkCmdSetDepthWriteEnable(commandBuffer, depthWriteEnabled);
+	}
+
+	void VulkanCommandBuffer::InternalSetDepthBiasEnabled(const bool depthBiasEnabled)
+	{
+		vkCmdSetDepthBiasEnable(commandBuffer, depthBiasEnabled);
+	}
+
+	void VulkanCommandBuffer::InternalSetStencilTestEnabled(const bool stencilTestEnabled)
+	{
+		vkCmdSetStencilTestEnable(commandBuffer, stencilTestEnabled);
+	}
+	
 	void VulkanCommandBuffer::Draw(uint32_t vertexCount, uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance) {
 		vkCmdDraw(commandBuffer, vertexCount, instanceCount, firstVertex, firstInstance);
 	}
