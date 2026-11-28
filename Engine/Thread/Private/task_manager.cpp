@@ -1,9 +1,9 @@
 #include "task_manager.hpp"
 #include <unordered_set>
 #include <chrono>
-using namespace Thread;
 
-namespace nino_engine {
+
+namespace Thread {
 	TaskManager::TaskManager() 
     {
 		// base 16
@@ -83,7 +83,7 @@ namespace nino_engine {
     void TaskManager::CancelTask(Task* cancelTask) 
     {
         std::lock_guard lock(currentTaskMutex);
-        std::ranges::remove_if(currentTasks, [cancelTask](std::shared_ptr<Task>& task) {
+        std::erase_if(currentTasks, [cancelTask](std::shared_ptr<Task>& task) {
             return cancelTask == task.get();
         });
     }

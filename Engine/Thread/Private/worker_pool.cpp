@@ -1,7 +1,7 @@
 #include "worker_pool.h"
 #include <thread>
 
-namespace mt
+namespace Thread
 {
     WorkerPool::WorkerPool() = default;
 

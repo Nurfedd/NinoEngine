@@ -1,8 +1,8 @@
 nino_add_module(RHI
     AUTO_SOURCES
-
+    EXPORT_ALL
     PUBLIC_DEPENDENCIES
-        Nino.Core
+        Nino::Core
 
     PRIVATE_DEPENDENCIES
         Vulkan::Vulkan

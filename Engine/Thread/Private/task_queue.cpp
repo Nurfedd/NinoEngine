@@ -1,7 +1,7 @@
 #include "task_queue.h"
 #include "task.h"
 
-namespace mt
+namespace Thread
 {
     void TaskQueue::Push(Task* task)
     {

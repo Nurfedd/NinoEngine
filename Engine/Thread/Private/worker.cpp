@@ -1,6 +1,6 @@
 #include "worker.h"
 #include "task.h"
-namespace mt
+namespace Thread
 {
     Worker::Worker(TaskQueue& queue)
         : taskQueue(queue)

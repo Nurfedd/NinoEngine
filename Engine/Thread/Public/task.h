@@ -1,6 +1,9 @@
 #pragma once
 #include <functional>
 #include <condition_variable>
+#include "Thread.hpp"
+#include "class_definition.hpp"
+
 namespace Thread
 {
     class Worker;
@@ -11,10 +14,10 @@ namespace Thread
         Task(std::function<void()> onCompleted, std::function<void()> onExecuted);
         virtual ~Task() = default;
 
-        void Wait();
-        Task(const Task&) = delete;
-        Task& operator=(const Task&) = delete;
+        NINO_NONCOPYABLE(Task);
 
+        NINO_THREAD_API void Wait();
+       
         virtual void Execute();
         virtual void OnComplete();
 
