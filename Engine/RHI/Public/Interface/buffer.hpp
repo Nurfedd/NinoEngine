@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Interface/rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include "enums/buffer_usage.hpp"
 #include <memory>
 #include <cstddef>
@@ -28,7 +28,7 @@ namespace RHI
 		bool IsCpuAccessible = false;
 	};
 
-	class Buffer : public RHIResource
+	class Buffer : public RHIDeviceObject
 	{
 	public :
 		Buffer(Device* inDevice, const BufferDesc& inDesc);

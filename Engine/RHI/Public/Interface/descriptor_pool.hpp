@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Interface/rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include "enums/input_fomat.hpp"
 #include <memory>
 #include <vector>
@@ -27,7 +27,7 @@ namespace RHI
 		uint32_t MaxSets = 0;
 	};
 
-	class DescriptorPool : public RHIResource
+	class DescriptorPool : public RHIDeviceObject
 	{
 	public :
 		DescriptorPool(Device* inDevice, const DescriptorPoolDesc& inDesc);

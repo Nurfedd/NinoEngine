@@ -20,7 +20,6 @@ namespace RHI
 	class Shader;
 	class SetLayout;
 	class DescriptorPool;
-	class Pipeline;
 	class CommandPool;
 	class DynamicRenderer;
 
@@ -51,7 +50,6 @@ namespace RHI
 		virtual std::unique_ptr<Shader> CreateShader(const struct ShaderDesc& inDesc) = 0;
 		virtual std::unique_ptr<SetLayout> CreateSetLayout(const struct SetLayoutDesc& inDesc) = 0;
 		virtual std::unique_ptr<DescriptorPool> CreateDescriptorPool(const struct DescriptorPoolDesc& inDesc) = 0;
-		virtual std::unique_ptr<Pipeline> CreateGraphicPipeline(const struct GraphicsPipelineCreateInfo& inCreateInfo) = 0;
 		virtual std::unique_ptr<CommandPool> CreateCommandPool(const struct CommandPoolDesc& inDesc) = 0;
 		virtual std::unique_ptr<DynamicRenderer> CreateDynamicRenderer() = 0;
 

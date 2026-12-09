@@ -16,5 +16,18 @@ namespace RHI {
 		bindingDescription.inputRate = VK_VERTEX_INPUT_RATE_VERTEX;
 		bindingDescription.stride = vertexLayout.stride;
 	}
+
+	void GetVulkanVertexLayoutObjects(const std::vector<VertexLayout>& vertexLayouts, std::vector<VkVertexInputAttributeDescription>& inputDescriptions, std::vector<VkVertexInputBindingDescription>& bindingDescriptions)
+	{
+		for (const VertexLayout& vertexLayout : vertexLayouts)
+		{
+			VkVertexInputBindingDescription vertexBindingDescription{};
+			std::vector< VkVertexInputAttributeDescription> vertexInputDescription;
+			GetVulkanVertexLayoutObjects(vertexLayout, vertexInputDescription, vertexBindingDescription);
+
+			bindingDescriptions.push_back(vertexBindingDescription);
+			inputDescriptions.insert(inputDescriptions.end(), vertexInputDescription.begin(), vertexInputDescription.end());
+		}
+	}
 	
 }

@@ -4,7 +4,7 @@
 namespace RHI
 {
 	CommandPool::CommandPool(Device* inDevice, const CommandPoolDesc& inDesc) :
-		RHIResource(inDevice),
+		RHIDeviceObject(inDevice),
 		desc(inDesc),
 		queue(inDesc.Queue)
 	{

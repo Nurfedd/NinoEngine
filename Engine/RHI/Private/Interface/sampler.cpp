@@ -4,7 +4,7 @@
 namespace RHI
 {
 	Sampler::Sampler(Device* inDevice, const SamplerDesc& inDesc) :
-		RHIResource(inDevice),
+		RHIDeviceObject(inDevice),
 		desc(inDesc)
 	{
 	}

@@ -2,7 +2,7 @@
 #include "Interface/surface.hpp"
 #include "Interface/texture.hpp"
 namespace RHI {
-	Swapchain::Swapchain(Device* inDevice, SwapchainCreateInfo swapchainCreateInfo) : RHIResource(inDevice)
+	Swapchain::Swapchain(Device* inDevice, SwapchainCreateInfo swapchainCreateInfo) : RHIDeviceObject(inDevice)
 	{
 		presentMode = swapchainCreateInfo.presentMode;
 		surfaceFormat = swapchainCreateInfo.surfaceFormat;

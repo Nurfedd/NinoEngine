@@ -4,7 +4,7 @@
 namespace RHI
 {
 	Buffer::Buffer(Device* inDevice, const BufferDesc& inDesc) :
-		RHIResource(inDevice),
+		RHIDeviceObject(inDevice),
 		desc(inDesc)
 	{
 	}

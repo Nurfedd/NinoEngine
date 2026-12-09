@@ -4,7 +4,7 @@
 namespace RHI
 {
 	Shader::Shader(Device* inDevice, const ShaderDesc& inDesc) :
-		RHIResource(inDevice),
+		RHIDeviceObject(inDevice),
 		desc(inDesc)
 	{
 	}

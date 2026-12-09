@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Interface/rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include <cstdint>
 
 namespace RHI
@@ -31,7 +31,7 @@ namespace RHI
 		uint64_t InitialValue = 0;
 	};
 
-	class Semaphore : public RHIResource
+	class Semaphore : public RHIDeviceObject
 	{
 	public :
 		Semaphore(Device* inDevice, const SemaphoreDesc& inDesc);

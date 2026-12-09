@@ -8,7 +8,7 @@
 #include "IVulkan/vulkan_shader.hpp"
 #include "IVulkan/vulkan_set_layout.hpp"
 #include "IVulkan/vulkan_descriptor_pool.hpp"
-#include "IVulkan/vulkan_pipeline.hpp"
+#include "IVulkan/vulkan_pipeline_builder.hpp"
 #include "IVulkan/vulkan_command_pool.hpp"
 #include "IVulkan/vulkan_dynamic_renderer.hpp"
 #include "IVulkan/vulkan_buffer.hpp"
@@ -251,12 +251,6 @@ namespace RHI
 	}
 
 	
-
-	std::unique_ptr<Pipeline> VulkanDevice::CreateGraphicPipeline(const GraphicsPipelineCreateInfo& inCreateInfo)
-	{
-		return std::make_unique<VulkanPipeline>(this, inCreateInfo,true);
-	}
-
 	std::unique_ptr<CommandPool> VulkanDevice::CreateCommandPool(const CommandPoolDesc& inDesc)
 	{
 		return std::make_unique<VulkanCommandPool>(this,inDesc);

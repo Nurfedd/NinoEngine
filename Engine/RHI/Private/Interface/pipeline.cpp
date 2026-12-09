@@ -1,19 +1,18 @@
 #include "Interface/pipeline.hpp"
+#include "Interface/pipeline_builder.hpp"
+#include <exception>
 
 namespace RHI
 {
-	
-	Pipeline::Pipeline(Device* inDevice, GraphicsPipelineCreateInfo graphicsPipelineCreateInfo, bool buildHandle) 
-		: RHIResource(inDevice), pipelineType(PipelineType::PT_Graphics), createInfo(graphicsPipelineCreateInfo)
+	Pipeline::Pipeline(Device* inDevice, PipelineType inPipelineType)
+		: RHIDeviceObject(inDevice),pipelineType(inPipelineType)
 	{
-		if (buildHandle) BuildGpuHandle();
+
 	}
-	void Pipeline::BuildGpuHandle()
+
+	PipelineType Pipeline::GetPipelineType() const
 	{
-		switch (pipelineType)
-		{
-		case PipelineType::PT_Graphics: BuildGraphicsGpuHandle(std::get<GraphicsPipelineCreateInfo>(createInfo));
-		}
+		return pipelineType;
 	}
 
 	VulkanPipeline& Pipeline::API_VULKAN()

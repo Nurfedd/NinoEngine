@@ -173,4 +173,25 @@ namespace RHI
 
 		return result;
 	}
+
+	VkSampleCountFlagBits ToVulkanSamplesCount(SamplesCount sampleCount)
+	{
+		switch (sampleCount)
+		{
+		case RHI::SamplesCount::X1:
+			return VK_SAMPLE_COUNT_1_BIT;
+		case RHI::SamplesCount::X2:
+			return VK_SAMPLE_COUNT_2_BIT;
+		case RHI::SamplesCount::X4:
+			return VK_SAMPLE_COUNT_4_BIT;
+		case RHI::SamplesCount::X8:
+			return VK_SAMPLE_COUNT_8_BIT;
+		case RHI::SamplesCount::X16:
+			return VK_SAMPLE_COUNT_16_BIT;
+		case RHI::SamplesCount::X32:
+			return VK_SAMPLE_COUNT_32_BIT;
+		case RHI::SamplesCount::X64:
+			return VK_SAMPLE_COUNT_64_BIT;
+		}
+	}
 }

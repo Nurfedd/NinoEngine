@@ -4,7 +4,7 @@
 namespace RHI
 {
 	Semaphore::Semaphore(Device* inDevice, const SemaphoreDesc& inDesc) :
-		RHIResource(inDevice),
+		RHIDeviceObject(inDevice),
 		desc(inDesc)
 	{
 	}

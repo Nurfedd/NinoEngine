@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Interface/rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include "enums/input_fomat.hpp"
 #include <vector>
 #include <unordered_map>
@@ -51,7 +51,7 @@ namespace RHI
 		std::vector<SetInfo> SetInfos;
 	};
 
-	class SetLayout : public RHIResource
+	class SetLayout : public RHIDeviceObject
 	{
 	public :
 		SetLayout(Device* inDevice, const SetLayoutDesc& inDesc);

@@ -9,7 +9,7 @@ namespace RHI {
 	class BufferBarrier;
 	class ImageBarrier;
 	class Buffer;
-	class Pipeline;
+	class PipelineBuilder;
 
 
 	struct BarriersDependency {

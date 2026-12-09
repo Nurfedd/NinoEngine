@@ -31,4 +31,5 @@ namespace RHI {
 	VkBlendFactor ToVulkanBlendFactor(BlendFactor blendFactor);
 	VkBlendOp ToVulkanBlendOp(BlendOp blendOp);
 	VkSampleCountFlags ToVulkanSamplesCountFlags(SamplesCount sampleCount);
+	VkSampleCountFlagBits ToVulkanSamplesCount(SamplesCount sampleCount);
 }

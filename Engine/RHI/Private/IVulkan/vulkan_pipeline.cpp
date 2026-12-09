@@ -1,22 +1,23 @@
 #include "IVulkan/vulkan_pipeline.hpp"
-#include "Volk/volk.h"
 #include "IVulkan/vulkan_device.hpp"
 #include "volk.h"
-namespace RHI {
-	VulkanPipeline::VulkanPipeline(Device* inDevice, GraphicsPipelineCreateInfo graphicsPipelineCreateInfo, bool buildHandle) 
-		: Pipeline(inDevice,graphicsPipelineCreateInfo,buildHandle), vulkanDevice(inDevice->API_VULKAN())
+namespace RHI
+{
+	VulkanPipeline::VulkanPipeline(Device* inDevice, PipelineType inPipelineType, VkPipeline inPipelineHandle)
+		: Pipeline(inDevice,inPipelineType),pipeline(inPipelineHandle)
 	{
 		
 	}
-	void VulkanPipeline::DestroyGpuHandle()
+
+	VulkanPipeline::~VulkanPipeline()
 	{
-		if (pipelineHandle != VK_NULL_HANDLE)
+		if (pipeline)
 		{
-			vkDestroyPipeline(vulkanDevice, pipelineHandle, nullptr);
+			vkDestroyPipeline(device->API_VULKAN(), pipeline, nullptr);
 		}
 	}
-	void VulkanPipeline::BuildGraphicsGpuHandle(const GraphicsPipelineCreateInfo& graphicsPipelineCreateInfo)
+	VulkanPipeline& VulkanPipeline::API_VULKAN()
 	{
-		
+		return *(this);
 	}
 }

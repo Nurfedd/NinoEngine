@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Interface/rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include "enums/input_fomat.hpp"
 #include <vector>
 #include <cstdint>

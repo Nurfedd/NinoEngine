@@ -29,7 +29,6 @@ namespace RHI
 		std::unique_ptr<Shader> CreateShader(const ShaderDesc& inDesc) override;
 		std::unique_ptr<SetLayout> CreateSetLayout(const SetLayoutDesc& inDesc) override;
 		std::unique_ptr<DescriptorPool> CreateDescriptorPool(const DescriptorPoolDesc& inDesc) override;
-		std::unique_ptr<Pipeline> CreateGraphicPipeline(const GraphicsPipelineCreateInfo& inCreateInfo) override;
 		std::unique_ptr<CommandPool> CreateCommandPool(const struct CommandPoolDesc& inDesc) override;
 		std::unique_ptr<DynamicRenderer> CreateDynamicRenderer() override;
 

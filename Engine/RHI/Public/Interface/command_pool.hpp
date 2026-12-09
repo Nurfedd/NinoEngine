@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Interface/rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include "Interface/command_buffer.hpp"
 #include <vector>
 #include <memory>
@@ -22,7 +22,7 @@ namespace RHI
 		DeviceQueue* Queue = nullptr;
 	};
 
-	class CommandPool : public RHIResource
+	class CommandPool : public RHIDeviceObject
 	{
 	public :
 		CommandPool(Device* inDevice, const CommandPoolDesc& inDesc);

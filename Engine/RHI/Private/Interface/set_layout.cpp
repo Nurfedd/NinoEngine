@@ -4,7 +4,7 @@
 namespace RHI
 {
 	SetLayout::SetLayout(Device* inDevice, const SetLayoutDesc& inDesc) :
-		RHIResource(inDevice),
+		RHIDeviceObject(inDevice),
 		desc(inDesc)
 	{
 		for (const auto& info : desc.SetInfos)

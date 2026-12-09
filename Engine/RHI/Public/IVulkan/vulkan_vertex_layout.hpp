@@ -4,4 +4,5 @@
 #include <vector>
 namespace RHI {
 	void GetVulkanVertexLayoutObjects(const VertexLayout& vertexLayout, std::vector<VkVertexInputAttributeDescription>& inputDescriptions,VkVertexInputBindingDescription& bindingDescription);
+	void GetVulkanVertexLayoutObjects(const std::vector<VertexLayout>& vertexLayouts, std::vector<VkVertexInputAttributeDescription>& inputDescriptions, std::vector<VkVertexInputBindingDescription>& bindingDescription);
 }

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Interface/rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include "enums/format.hpp"
 #include "enums/image_type.hpp"
 #include "enums/synchronization_stage.hpp"
@@ -38,7 +38,7 @@ namespace RHI
 
 	using TextureCreateInfo = TextureDesc;
 
-	class Texture : public RHIResource
+	class Texture : public RHIDeviceObject
 	{
 	public :
 		Texture(Device* inDevice, const TextureDesc& inDesc);

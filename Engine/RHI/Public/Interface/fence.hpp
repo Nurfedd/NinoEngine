@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Interface/rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include <cstdint>
 
 namespace RHI
@@ -20,7 +20,7 @@ namespace RHI
 		bool Signaled = true;
 	};
 
-	class Fence : public RHIResource
+	class Fence : public RHIDeviceObject
 	{
 	public :
 		Fence(Device* inDevice, const FenceDesc& inDesc);

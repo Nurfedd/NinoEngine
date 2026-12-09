@@ -1,5 +1,5 @@
 #pragma once
-#include "rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include "enums/format.hpp"
 #include <vector>
 #include <memory>
@@ -23,7 +23,7 @@ namespace RHI {
 		uint32_t imageIndex;
 		bool success;
 	};
-	class Swapchain : public RHIResource {
+	class Swapchain : public RHIDeviceObject {
 	public :
 		Swapchain(Device* inDevice, SwapchainCreateInfo swapchainCreateInfo);
 		~Swapchain() override = default;

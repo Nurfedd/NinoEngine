@@ -4,7 +4,7 @@
 #include "IVulkan/enums/vulkan_rasterizer_state.hpp"
 #include "IVulkan/vulkan_viewport.hpp"
 #include "Volk/volk.h"
-#include "IVulkan/vulkan_pipeline.hpp"
+#include "IVulkan/vulkan_pipeline_builder.hpp"
 namespace RHI {
 
 	void VulkanCommandBuffer::ResetVk(VkCommandBufferResetFlags flags) {

@@ -5,7 +5,7 @@
 namespace RHI
 {
 	DescriptorPool::DescriptorPool(Device* inDevice, const DescriptorPoolDesc& inDesc) :
-		RHIResource(inDevice),
+		RHIDeviceObject(inDevice),
 		desc(inDesc)
 	{
 	}

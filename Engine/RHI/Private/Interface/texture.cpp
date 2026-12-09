@@ -4,7 +4,7 @@
 namespace RHI
 {
 	Texture::Texture(Device* inDevice, const TextureDesc& inDesc) :
-		RHIResource(inDevice),
+		RHIDeviceObject(inDevice),
 		desc(inDesc)
 	{
 	}

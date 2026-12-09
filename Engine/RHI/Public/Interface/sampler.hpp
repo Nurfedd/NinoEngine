@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Interface/rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include "enums/image_type.hpp"
 
 namespace RHI
@@ -35,7 +35,7 @@ namespace RHI
 
 	using SamplerCreateInfo = SamplerDesc;
 
-	class Sampler : public RHIResource
+	class Sampler : public RHIDeviceObject
 	{
 	public :
 		Sampler(Device* inDevice, const SamplerDesc& inDesc);

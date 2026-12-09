@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Interface/rhi_resource.hpp"
+#include "Interface/rhi_device_object.hpp"
 #include "enums/input_fomat.hpp"
 #include <filesystem>
 #include <vector>
@@ -25,7 +25,7 @@ namespace RHI
 		ShaderStagesFlags Stage = ShaderStagesFlags::None;
 	};
 
-	class Shader : public RHIResource
+	class Shader : public RHIDeviceObject
 	{
 	public :
 		Shader(Device* inDevice, const ShaderDesc& inDesc);

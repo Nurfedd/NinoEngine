@@ -4,7 +4,7 @@
 namespace RHI
 {
 	Fence::Fence(Device* inDevice, const FenceDesc& inDesc) :
-		RHIResource(inDevice),
+		RHIDeviceObject(inDevice),
 		desc(inDesc)
 	{
 	}

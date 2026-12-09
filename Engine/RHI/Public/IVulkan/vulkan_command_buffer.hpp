@@ -4,7 +4,7 @@
 #include "vulkan/vulkan.h"
 
 namespace RHI {
-	class VulkanPipeline;
+	class VulkanPipelineBuilder;
 	struct BarriersDependencyVk {
 		VulkanMemoryBarrier* memoryBarriers;
 		VulkanBufferBarrier* bufferBarriers;
