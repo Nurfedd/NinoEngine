@@ -1,0 +1,8 @@
+#pragma once
+#include "export.hpp"
+
+#if defined(NINO_BINARYSERIALIZER_EXPORTS)
+#define NINO_BINARYSERIALIZER_API NINO_EXPORT
+#else
+#define NINO_BINARYSERIALIZER_API NINO_IMPORT
+#endif

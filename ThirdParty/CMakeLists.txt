@@ -9,7 +9,7 @@ FetchContent_Declare(
     GIT_TAG        3.4
     GIT_SHALLOW    TRUE
 )
-
+FetchContent_MakeAvailable(glfw)
 # volk
 FetchContent_Declare(
     volk
@@ -22,4 +22,4 @@ set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_TESTS    OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_DOCS     OFF CACHE BOOL "" FORCE)
 
-FetchContent_MakeAvailable(glfw volk)
+FetchContent_MakeAvailable(volk)
