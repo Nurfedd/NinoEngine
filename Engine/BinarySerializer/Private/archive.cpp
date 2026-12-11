@@ -1,4 +1,5 @@
 #include "archive.hpp"
+#include "nino_core.hpp"
 
 namespace BinarySerializer
 {
@@ -36,12 +37,14 @@ namespace BinarySerializer
 
 	void Archive::RawWrite(const void* p, size_t size)
 	{
+		checkf(isWriting, "Archive: Write called on a reader");
 		const std::uint8_t* bytes = static_cast<const std::uint8_t*>(p);
 		bytesBuffer.insert(bytesBuffer.end(), bytes, bytes + size);
 		currentElement += size;
 	}
 	void Archive::RawRead(void* p, size_t size)
 	{
+		checkf(!isWriting, "Archive: Read called on a writer");
 		p = bytesBuffer.data() + size;
 		currentElement += size;
 	}
