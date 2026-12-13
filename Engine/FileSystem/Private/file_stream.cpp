@@ -2,6 +2,7 @@
 #include "assertion_macros.hpp"
 #include <fstream>
 #include <Windows.h>
+#include <algorithm>
 namespace FileSystem
 {
 	bool SyncFileToDisk(const std::filesystem::path& path)
@@ -37,6 +38,133 @@ namespace FileSystem
 		return std::filesystem::remove(filePath);
 	}
 
+	// Reading
+	
+
+	ReadFileStream::ReadFileStream(const std::filesystem::path& filePath, bool isBinary)
+		: FileStream(filePath)
+	{
+		if (!IsValidFile())
+		{
+			return;
+		}
+
+		std::ios::openmode openMode = std::ios::in;
+		if (isBinary)
+		{
+			openMode |= std::ios::binary;
+		}
+
+		fileStream.open(filePath, openMode);
+		if (!fileStream.is_open())
+		{
+			return;
+		}
+
+		std::error_code ec;
+		size = std::filesystem::file_size(filePath, ec);
+		if (ec)
+		{
+			fileStream.close();
+			size = 0;
+		}
+	}
+
+	bool ReadFileStream::IsOpen() const
+	{
+		return fileStream.is_open() && !hasFailed;
+	}
+
+	uint64_t ReadFileStream::Tell()
+	{
+		if (!IsOpen())
+		{
+			return 0;
+		}
+
+		const std::streamoff position = fileStream.tellg();
+		return position < 0 ? 0 : static_cast<uint64_t>(position);
+	}
+
+	bool ReadFileStream::IsEnd()
+	{
+		return Tell() >= size;
+	}
+
+	bool ReadFileStream::Seek(uint64_t position)
+	{
+		if (!IsOpen() || position > size)
+		{
+			return false;
+		}
+
+		fileStream.clear();   // a previous read to the end sets eofbit, which blocks seeking
+		fileStream.seekg(static_cast<std::streamoff>(position), std::ios::beg);
+		if (fileStream.fail())
+		{
+			hasFailed = true;
+			return false;
+		}
+		return true;
+	}
+
+	bool ReadFileStream::Skip(uint64_t byteCount)
+	{
+		const uint64_t current = Tell();
+		if (byteCount > size - current)   // written this way to avoid overflow
+		{
+			return false;
+		}
+		return Seek(current + byteCount);
+	}
+
+	size_t ReadFileStream::Read(std::span<uint8_t> destination)
+	{
+		if (!IsOpen() || destination.empty())
+		{
+			return 0;
+		}
+
+		fileStream.read(reinterpret_cast<char*>(destination.data()),
+			static_cast<std::streamsize>(destination.size()));
+		const size_t bytesRead = static_cast<size_t>(fileStream.gcount());
+
+		if (fileStream.bad())
+		{
+			hasFailed = true;   // real I/O error: the stream is no longer trustworthy
+		}
+		else
+		{
+			fileStream.clear(); // hitting the end of the file is normal: reset eof/fail bits
+		}
+
+		return bytesRead;
+	}
+
+	size_t ReadFileStream::Peek(std::span<uint8_t> destination)
+	{
+		const uint64_t startPosition = Tell();
+		const size_t bytesRead = Read(destination);
+		Seek(startPosition);
+		return bytesRead;
+	}
+
+	std::optional<std::vector<uint8_t>> ReadFileStream::ReadAll()
+	{
+		if (!IsOpen())
+		{
+			return std::nullopt;
+		}
+		
+		const uint64_t remaining = size - std::min<uint64_t>(Tell(), size);
+
+		std::vector<uint8_t> data(static_cast<size_t>(remaining));
+		if (Read(data) != data.size())
+		{
+			return std::nullopt;
+		}
+		return data;
+	}
 	// Writing
 
 	WriteFileStream::WriteFileStream(const std::filesystem::path& filePath, bool isBinaryFormat, bool truncateContent)

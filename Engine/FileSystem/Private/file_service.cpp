@@ -44,7 +44,7 @@ namespace FileSystem
 		return std::nullopt;
 	}
 
-	std::filesystem::path GetSafeVirtualPath(const std::filesystem::path& virtualPath)
+	std::filesystem::path FileService::GetSafeVirtualPath(const std::filesystem::path& virtualPath)
 	{
 		check(!virtualPath.empty());
 		std::filesystem::path safePath = virtualPath.lexically_normal();
