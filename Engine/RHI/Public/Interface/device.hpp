@@ -33,7 +33,7 @@ namespace RHI
 		Device(Instance* inInstance, PhysicalDevice* inPhysicalDevice, Surface* inSurface);
 		virtual ~Device() = default;
 
-		NINO_NONCOPYABLE(Device);
+		NINO_MOVE_ONLY(Device);
 		
 		virtual void WaitIdle() = 0;
 		virtual VulkanDevice& API_VULKAN();

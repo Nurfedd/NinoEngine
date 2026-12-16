@@ -14,7 +14,7 @@ namespace Thread
         Task(std::function<void()> onCompleted, std::function<void()> onExecuted);
         virtual ~Task() = default;
 
-        NINO_NONCOPYABLE(Task);
+        NINO_MOVE_ONLY(Task);
 
         NINO_THREAD_API void Wait();
        

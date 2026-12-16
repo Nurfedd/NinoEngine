@@ -15,7 +15,7 @@ namespace RHI {
 		Instance(const char* applicationName);
 		virtual ~Instance() = default;
 
-		NINO_NONCOPYABLE(Instance);
+		NINO_MOVE_ONLY(Instance);
 
 		virtual std::unique_ptr<Device> CreateDevice(PhysicalDevice* inPhysicalDevice, Surface* inSurface) = 0;
 		std::vector<PhysicalDevice*> GetPhysicalDevices();

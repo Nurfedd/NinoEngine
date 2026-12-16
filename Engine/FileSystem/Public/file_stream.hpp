@@ -4,6 +4,7 @@
 #include <filesystem>
 #include <fstream>
 #include <span>
+#include <mutex>
 
 namespace FileSystem
 {
@@ -14,13 +15,14 @@ namespace FileSystem
 	{
 	public :
 		virtual ~FileStream() = default;
-		NINO_NONCOPYABLE(FileStream)
+		NINO_MOVE_ONLY(FileStream)
 	protected :
 		FileStream(const std::filesystem::path& filePath);
 	public :
 		bool IsValidFile() const;
 		bool Remove();
 		
+		std::filesystem::path GetFilePath() const;
 	protected :
 		std::filesystem::path filePath;
 	};
@@ -28,35 +30,24 @@ namespace FileSystem
 	class NINO_FILESYSTEM_API ReadFileStream : public FileStream
 	{
 	public:
-		ReadFileStream(const std::filesystem::path& filePath, bool isBinary);
+		NINO_MOVE_ONLY(ReadFileStream);
 
-		// True if the file was opened successfully and no I/O error happened since
+		ReadFileStream(const std::filesystem::path& filePath);
+		static std::optional< ReadFileStream> Create(const std::filesystem::path& filePath,bool isBinary);
+		bool Open(bool isBinary);
+
 		bool IsOpen() const;
-
-		// Total size of the file in bytes (computed once at open time)
 		uint64_t Size() const { return size; }
-
 
 		uint64_t Tell();
 
-		// True if the read position is at (or past) the end of the file
-		bool IsEnd();
-
-		// Move the read position to an absolute offset. Fails if it is past the end.
+		bool IsEnd();	
 		bool Seek(uint64_t position);
 
-		// Advance the read position by N bytes without reading. Fails if it goes past the end.
 		bool Skip(uint64_t byteCount);
-
-		// Fill the caller's buffer. Returns the number of bytes actually read,
-		// which is less than destination.size() at the end of the file or on error.
 		size_t Read(std::span<uint8_t> destination);
 
-		// Same as Read but does not move the read position
 		size_t Peek(std::span<uint8_t> destination);
-
-		// Read everything from the current position to the end of the file.
-		// Returns nullopt on failure.
 		std::optional<std::vector<uint8_t>> ReadAll();
 
 	private:
@@ -70,22 +61,33 @@ namespace FileSystem
 	class NINO_FILESYSTEM_API WriteFileStream : public FileStream
 	{
 	public :
-		WriteFileStream(const std::filesystem::path& filePath,bool isBinaryFormat,bool truncateContent);
+
+		WriteFileStream(const WriteFileStream&) = delete;
+		WriteFileStream& operator=(const WriteFileStream&) = delete;
+		WriteFileStream(WriteFileStream&& other) noexcept;
+		WriteFileStream& operator=(WriteFileStream&&) = delete;
+
+
+		WriteFileStream(const std::filesystem::path& filePath);
+		static std::optional<WriteFileStream> Create(const std::filesystem::path& filePath,bool isBinaryFormat, bool truncateContent);
+
+		bool Open(bool isBinaryFormat,bool truncateContent);
 		~WriteFileStream();
 
 
 		void WriteBytes(const std::vector<uint8_t>& bytes);
-		// Only commit once
 		bool Commit();
 
 		template<typename T>
 		FileStream& operator<<(const T& value)
 		{
+			std::lock_guard lock(writeFileMutex);
 			tempFileStream << value;
 			return *this;
 		}
 	private :
 		std::filesystem::path tmpPath;
+		std::mutex writeFileMutex;
 		std::ofstream tempFileStream;
 		bool committed = false;
 	};

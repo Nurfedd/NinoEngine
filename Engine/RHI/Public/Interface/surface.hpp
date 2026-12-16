@@ -15,7 +15,7 @@ namespace RHI {
 		Surface(std::shared_ptr<Instance> inInstance, GLFWwindow* window) : instance(inInstance) {};
 		virtual ~Surface() = default;
 		
-		NINO_NONCOPYABLE(Surface)
+		NINO_MOVE_ONLY(Surface)
 		virtual void LoadFormats(Device* device) = 0;
 		std::vector<PresentMode> GetPresentMode() {return presentModes;};
 		std::vector<SurfaceFormat> GetSurfaceFormat() { return surfaceFormats; };

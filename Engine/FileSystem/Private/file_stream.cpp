@@ -12,9 +12,9 @@ namespace FileSystem
 			FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING,
 			FILE_ATTRIBUTE_NORMAL, nullptr);
 		if (h == INVALID_HANDLE_VALUE) return false;
-		const bool ok = FlushFileBuffers(h) != 0;
+		const bool flushed = FlushFileBuffers(h) != 0;
 		CloseHandle(h);
-		return ok;
+		return flushed;
 #else
 		int fd = ::open(path.c_str(), O_RDONLY);
 		if (fd < 0) return false;
@@ -38,15 +38,35 @@ namespace FileSystem
 		return std::filesystem::remove(filePath);
 	}
 
-	// Reading
-	
+	std::filesystem::path FileStream::GetFilePath() const
+	{
+		return filePath;
+	}
 
-	ReadFileStream::ReadFileStream(const std::filesystem::path& filePath, bool isBinary)
+	// Reading
+	ReadFileStream::ReadFileStream(const std::filesystem::path& filePath)
 		: FileStream(filePath)
+	{
+
+	}
+
+	std::optional<ReadFileStream> ReadFileStream::Create(const std::filesystem::path& filePath, bool isBinary)
+	{
+		ReadFileStream readFileStream(filePath);
+		if (readFileStream.Open(isBinary))
+		{
+			return readFileStream;
+		}
+		else {
+			return std::nullopt;
+		}
+	}
+	bool ReadFileStream::Open(bool isBinary)
+		
 	{
 		if (!IsValidFile())
 		{
-			return;
+			return false;
 		}
 
 		std::ios::openmode openMode = std::ios::in;
@@ -58,7 +78,7 @@ namespace FileSystem
 		fileStream.open(filePath, openMode);
 		if (!fileStream.is_open())
 		{
-			return;
+			return false;
 		}
 
 		std::error_code ec;
@@ -68,6 +88,7 @@ namespace FileSystem
 			fileStream.close();
 			size = 0;
 		}
+		return true;
 	}
 
 	bool ReadFileStream::IsOpen() const
@@ -166,13 +187,37 @@ namespace FileSystem
 		return data;
 	}
 	// Writing
+	WriteFileStream::WriteFileStream(WriteFileStream&& other) noexcept
+		: FileStream(std::move(other))
+		, tempFileStream(std::move(other.tempFileStream))
+		, tmpPath(std::move(other.tmpPath))
+		, committed(other.committed)
+	{
+		other.tmpPath.clear();
+		other.committed = true;
+	}
 
-	WriteFileStream::WriteFileStream(const std::filesystem::path& filePath, bool isBinaryFormat, bool truncateContent)
+	WriteFileStream::WriteFileStream(const std::filesystem::path& filePath)
 		: FileStream(filePath)
+	{
+
+	}
+	std::optional<WriteFileStream> WriteFileStream::Create(const std::filesystem::path& filePath,bool isBinaryFormat, bool truncateContent)
+	{
+		WriteFileStream newWriteStream(filePath);
+		if (newWriteStream.Open(isBinaryFormat, truncateContent))
+		{
+			return newWriteStream;
+		}
+		else {
+			return std::nullopt;
+		}
+	}
+	bool WriteFileStream::Open(bool isBinaryFormat, bool truncateContent)
 	{
 		if (!IsValidFile())
 		{
-			return;
+			return false;
 		}
 		
 		tmpPath = filePath;
@@ -202,11 +247,12 @@ namespace FileSystem
 			{
 				std::filesystem::copy_file(filePath, tmpPath,
 					std::filesystem::copy_options::overwrite_existing, ec);
-				if (ec) return;
+				if (ec) return false;
 			}
 			tempFileStream.open(tmpPath, openMode);
 		}
-		check(tempFileStream.is_open());
+		
+		return tempFileStream.is_open();
 	}
 
 	WriteFileStream::~WriteFileStream()
@@ -225,6 +271,7 @@ namespace FileSystem
 	{
 		if (tempFileStream.is_open())
 		{
+			std::lock_guard lock(writeFileMutex);
 			tempFileStream.write(reinterpret_cast<const char*>(bytes.data()), bytes.size());
 		}
 	}
