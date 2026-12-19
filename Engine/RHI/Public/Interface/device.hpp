@@ -48,7 +48,6 @@ namespace RHI
 		virtual std::unique_ptr<Fence> CreateFence(const struct FenceDesc& inDesc) = 0;
 		virtual std::unique_ptr<Semaphore> CreateSemaphore(const struct SemaphoreDesc& inDesc) = 0;
 		virtual std::unique_ptr<Sampler> CreateSampler(const struct SamplerDesc& inDesc) = 0;
-		virtual std::unique_ptr<Shader> CreateShader(const struct ShaderDesc& inDesc) = 0;
 		virtual std::unique_ptr<SetLayout> CreateSetLayout(const struct SetLayoutDesc& inDesc) = 0;
 		virtual std::unique_ptr<DescriptorPool> CreateDescriptorPool(const struct DescriptorPoolDesc& inDesc) = 0;
 		virtual std::unique_ptr<Pipeline> CreateGraphicPipeline(const struct GraphicsPipelineCreateInfo& inCreateInfo) = 0;

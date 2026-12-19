@@ -3,20 +3,15 @@
 
 namespace RHI
 {
-	Shader::Shader(Device* inDevice, const ShaderDesc& inDesc) :
+	Shader::Shader(Device* inDevice, const ShaderStagesFlags inShaderStagesFlags, const std::vector<uint8_t>& sprivBytes) :
 		RHIResource(inDevice),
-		desc(inDesc)
+		shaderStagesFlags(inShaderStagesFlags)
 	{
-	}
-
-	const std::filesystem::path& Shader::GetFilePath() const
-	{
-		return desc.FilePath;
 	}
 
 	ShaderStagesFlags Shader::GetStage() const
 	{
-		return desc.Stage;
+		return shaderStagesFlags;
 	}
 
 	VulkanShader& Shader::API_VULKAN()

@@ -235,11 +235,7 @@ namespace RHI
 		return std::make_unique<VulkanSampler>(this, inDesc);
 	}
 
-	std::unique_ptr<Shader> VulkanDevice::CreateShader(const ShaderDesc& inDesc)
-	{
-		return std::make_unique<VulkanShader>(this, inDesc);
-	}
-
+	
 	std::unique_ptr<SetLayout> VulkanDevice::CreateSetLayout(const SetLayoutDesc& inDesc)
 	{
 		return std::make_unique<VulkanSetLayout>(this, inDesc);

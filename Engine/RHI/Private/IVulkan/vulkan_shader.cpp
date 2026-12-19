@@ -5,54 +5,26 @@
 #include <fstream>
 #include <vector>
 #include <stdexcept>
-
+#include "assertion_macros.hpp"
 namespace RHI
 {
-	VulkanShader::VulkanShader(Device* inDevice, const ShaderDesc& inDesc) :
-		Shader(inDevice, inDesc),
+	VulkanShader::VulkanShader(Device* inDevice, const ShaderStagesFlags inShaderStagesFlags, const std::vector<uint8_t>& sprivBytes) :
+		Shader(inDevice, inShaderStagesFlags,sprivBytes),
 		vulkanDevice(inDevice->API_VULKAN())
 	{
-		AllocateShader();
-	}
-
-	VulkanShader::~VulkanShader()
-	{
-		FreeShader();
-	}
-
-	void VulkanShader::AllocateShader()
-	{
-		if (desc.FilePath.empty())
-		{
-			return;
-		}
-
-		std::ifstream file(desc.FilePath, std::ios::ate | std::ios::binary);
-		if (!file.is_open())
-		{
-			throw std::runtime_error("Cannot open shader file: " + desc.FilePath.string());
-		}
-
-		size_t fileSize = static_cast<size_t>(file.tellg());
-		std::vector<char> byteBuffer(fileSize);
-		file.seekg(0);
-		file.read(byteBuffer.data(), fileSize);
-		file.close();
-
+		check(!sprivBytes.empty());
 		VkShaderModuleCreateInfo createInfo{};
 		createInfo.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
-		createInfo.pCode = reinterpret_cast<const uint32_t*>(byteBuffer.data());
-		createInfo.codeSize = fileSize;
+		createInfo.pCode = reinterpret_cast<const uint32_t*>(sprivBytes.data());
+		createInfo.codeSize = sprivBytes.size();
 
 		if (vkCreateShaderModule(vulkanDevice.GetVkDevice(), &createInfo, nullptr, &shaderModule) != VK_SUCCESS)
 		{
-			throw std::runtime_error("Failed to create Vulkan shader module: " + desc.FilePath.string());
+			throw std::runtime_error("Failed to create Vulkan shader module");
 		}
-
-		shaderStage = static_cast<VkShaderStageFlagBits>(ToVulkanShaderStage(desc.Stage));
 	}
 
-	void VulkanShader::FreeShader()
+	VulkanShader::~VulkanShader()
 	{
 		if (shaderModule != VK_NULL_HANDLE)
 		{
@@ -61,14 +33,9 @@ namespace RHI
 		}
 	}
 
-	VkShaderModule VulkanShader::GetShaderModule() const
+	inline VkShaderModule VulkanShader::GetShaderModule() const
 	{
 		return shaderModule;
-	}
-
-	VkShaderStageFlagBits VulkanShader::GetShaderStage() const
-	{
-		return shaderStage;
 	}
 
 	VulkanShader& VulkanShader::API_VULKAN()

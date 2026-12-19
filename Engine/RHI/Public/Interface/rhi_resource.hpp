@@ -1,5 +1,5 @@
 #pragma once
-
+#include "class_definition.hpp"
 namespace RHI
 {
 	class Device;
@@ -13,10 +13,8 @@ namespace RHI
 	public :
 		virtual ~RHIResource() = default;
 
-		RHIResource(const RHIResource&) = delete;
-		RHIResource& operator=(const RHIResource&) = delete;
-		RHIResource(RHIResource&&) = delete;
-		RHIResource& operator=(RHIResource&&) = delete;
+
+		NINO_NO_MOVE_NO_COPY(RHIResource)
 
 		Device* GetDevice() const
 		{
